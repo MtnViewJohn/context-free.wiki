@@ -2,7 +2,7 @@
 
 Context Free (and the command-line tool cfdg) is a digital art program that takes a description of an image and generates the image (as a bitmap, vector image, or movie). The description is in the form of a context free grammar and is called a cfdg file (aka context free design grammar). The typical use of a context free grammar is to analyze a sentence of symbols to see if they can reduce to some root symbol. Context Free turns this around by starting with a root symbol/shape (called the [startshape](StartshapeDirective)) and using the grammar rules to elaborate this into a sentence of symbols/shapes (squares, circles, triangles, fills, or user-defined).
 
-A cfdg file typically consists of the [startshape](StartshapeDirective) and some number of [shape rules](ShapeRules). The rules tell Context Free how to draw a shape in terms of other shapes (or primitive shapes. When Context Free draws a shape it remembers some state information for the shape: color, geometry (position, size, rotation, chirality, and skew), and Z order (for overlapping shapes). To draw the shape Context Free evaluates a rule for the shape and replaces the shape with the shapes listed in the rule. The state for these replacement shapes is relative to the state of the parent shape.
+A cfdg file typically consists of the [startshape](StartshapeDirective) and some number of [shape rules](Shape-Rules). The rules tell Context Free how to draw a shape in terms of other shapes (or primitive shapes. When Context Free draws a shape it remembers some state information for the shape: color, geometry (position, size, rotation, chirality, and skew), and Z order (for overlapping shapes). To draw the shape Context Free evaluates a rule for the shape and replaces the shape with the shapes listed in the rule. The state for these replacement shapes is relative to the state of the parent shape.
 
 In addition to startshape and rules a cfdg file can contain a few other things: paths (user-defined primitive shapes), global variable definitions, user-defined functions, and configuration statements. A cfdg file can also import the contents of another cfdg file. 
 
@@ -11,7 +11,7 @@ This page describes the current version of Context Free. But you will encounter 
 
 # Shape Rules
 
-A [shape rule](ShapeRules) describes how to draw a shape in terms of other shapes, called [shape replacements](ShapeReplacements). The replacement shapes can be recursive invocations to the same shape, invocations of other shapes that have rules, or [primitive shapes](PrimitiveShapes). When a rule is executed the end result is some number of shapes that require further execution and some number of [primitive shapes](PrimitiveShapes) that are placed in the shape sentence. Here is some example code by Chris Coyne:
+A [shape rule](Shape-Rules) describes how to draw a shape in terms of other shapes, called [shape replacements](ShapeReplacements). The replacement shapes can be recursive invocations to the same shape, invocations of other shapes that have rules, or [primitive shapes](PrimitiveShapes). When a rule is executed the end result is some number of shapes that require further execution and some number of [primitive shapes](PrimitiveShapes) that are placed in the shape sentence. Here is some example code by Chris Coyne:
 
 ```cfdg
 // Chris Coyne, copyright 2006
