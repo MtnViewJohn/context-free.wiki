@@ -1,4 +1,4 @@
-Shape rules describe how to draw a given shape. A shape is composed of some number of [primitive shapes](PrimitiveShapes) (squares, circles, triangles, and fills) and non-primitive shapes. There must be at least one rule for each shape referenced or Context Free/CFDG will give you an error. A shape rule gives the name of a shape, lists is parameters if there are any, and introduces the rules for drawing the shape. Each rule contains [shape replacements](ShapeReplacements), [variable declarations](Variables), and [control flow elements](ControlFlow).
+Shape rules describe how to draw a given shape. A shape is composed of some number of [primitive shapes](Primitive-Shapes) (squares, circles, triangles, and fills) and non-primitive shapes. There must be at least one rule for each shape referenced or Context Free/CFDG will give you an error. A shape rule gives the name of a shape, lists is parameters if there are any, and introduces the rules for drawing the shape. Each rule contains [shape replacements](Shape-Replacements), [variable declarations](Variables), and [control flow elements](Control-Flow).
 
 ```cfdg
 shape LeftOrRightFlower 
@@ -23,7 +23,7 @@ shape FLOWER {
 
 The loop line is an example of a [control flow element](ControlFlow).
 
-After Context Free/CFDG picks a rule it executes it by drawing each of the [shape replacements](ShapeReplacements) contained within the rule. [Primitive shapes](PrimitiveShapes) are drawn right away and non-primitive shapes are put in the evaluation queue and drawn later.
+After Context Free/CFDG picks a rule it executes it by drawing each of the [shape replacements](Shape-Replacements) contained within the rule. [Primitive shapes](Primitive-Shapes) are drawn right away and non-primitive shapes are put in the evaluation queue and drawn later.
 
 # Overlapping Shapes and the Order of Drawing
 
@@ -103,7 +103,7 @@ rule 2 {    // probability is 2 * (1 - 0.5) / (1 + 2), or 1/3
 
 # Shape Parameters
 
-A shape can have parameters that are defined when the shape is invoked (either in a [shape replacement](ShapeReplacements) or in a [variable declaration](Variables)). The parameter values provided at invocation are stored with the shape's state and are bound to parameter variables when the shape is executed. For example, the 242 shapes declared in the _i_curves.cfdg_ example can be reduced to one parameterized rule:
+A shape can have parameters that are defined when the shape is invoked (either in a [shape replacement](Shape-Replacements) or in a [variable declaration](Variables)). The parameter values provided at invocation are stored with the shape's state and are bound to parameter variables when the shape is executed. For example, the 242 shapes declared in the _i_curves.cfdg_ example can be reduced to one parameterized rule:
 
 ```cfdg
 shape curve(number shrink, number turn)
