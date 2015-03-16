@@ -1,8 +1,8 @@
 # Introduction to Context Free
 
-Context Free (and the command-line tool cfdg) is a digital art program that takes a description of an image and generates the image (as a bitmap, vector image, or movie). The description is in the form of a context free grammar and is called a cfdg file (aka context free design grammar). The typical use of a context free grammar is to analyze a sentence of symbols to see if they can reduce to some root symbol. Context Free turns this around by starting with a root symbol/shape (called the [startshape](StartshapeDirective)) and using the grammar rules to elaborate this into a sentence of symbols/shapes (squares, circles, triangles, fills, or user-defined).
+Context Free (and the command-line tool cfdg) is a digital art program that takes a description of an image and generates the image (as a bitmap, vector image, or movie). The description is in the form of a context free grammar and is called a cfdg file (aka context free design grammar). The typical use of a context free grammar is to analyze a sentence of symbols to see if they can reduce to some root symbol. Context Free turns this around by starting with a root symbol/shape (called the [startshape](Startshape-Directive)) and using the grammar rules to elaborate this into a sentence of symbols/shapes (squares, circles, triangles, fills, or user-defined).
 
-A cfdg file typically consists of the [startshape](StartshapeDirective) and some number of [shape rules](Shape-Rules). The rules tell Context Free how to draw a shape in terms of other shapes (or primitive shapes. When Context Free draws a shape it remembers some state information for the shape: color, geometry (position, size, rotation, chirality, and skew), and Z order (for overlapping shapes). To draw the shape Context Free evaluates a rule for the shape and replaces the shape with the shapes listed in the rule. The state for these replacement shapes is relative to the state of the parent shape.
+A cfdg file typically consists of the [startshape](Startshape-Directive) and some number of [shape rules](Shape-Rules). The rules tell Context Free how to draw a shape in terms of other shapes (or primitive shapes. When Context Free draws a shape it remembers some state information for the shape: color, geometry (position, size, rotation, chirality, and skew), and Z order (for overlapping shapes). To draw the shape Context Free evaluates a rule for the shape and replaces the shape with the shapes listed in the rule. The state for these replacement shapes is relative to the state of the parent shape.
 
 In addition to startshape and rules a cfdg file can contain a few other things: paths (user-defined primitive shapes), global variable definitions, user-defined functions, and configuration statements. A cfdg file can also import the contents of another cfdg file. 
 
@@ -11,7 +11,7 @@ This page describes the current version of Context Free. But you will encounter 
 
 # Shape Rules
 
-A [shape rule](Shape-Rules) describes how to draw a shape in terms of other shapes, called [shape replacements](ShapeReplacements). The replacement shapes can be recursive invocations to the same shape, invocations of other shapes that have rules, or [primitive shapes](PrimitiveShapes). When a rule is executed the end result is some number of shapes that require further execution and some number of [primitive shapes](PrimitiveShapes) that are placed in the shape sentence. Here is some example code by Chris Coyne:
+A [shape rule](Shape-Rules) describes how to draw a shape in terms of other shapes, called [shape replacements](Shape-Replacements). The replacement shapes can be recursive invocations to the same shape, invocations of other shapes that have rules, or [primitive shapes](Primitive-Shapes). When a rule is executed the end result is some number of shapes that require further execution and some number of [primitive shapes](Primitive-Shapes) that are placed in the shape sentence. Here is some example code by Chris Coyne:
 
 ```cfdg
 // Chris Coyne, copyright 2006
@@ -37,7 +37,7 @@ Shape **blah** is defined in terms of four **blah2** shapes. Shape **blah2** is 
 
 # Shape Adjustments
 
-In the above example there was some text inside square brackets following each [shape replacement](ShapeReplacements). These are called [shape adjustments](ShapeAdjustments). When a shape is executed it has some information associated with it, called its state: its geometry, its color, its z-position, and its lifetime (used in animation). This information passes to the shape replacements, but it is modified by the shape adjustment. Let's break down
+In the above example there was some text inside square brackets following each [shape replacement](Shape-Replacements). These are called [shape adjustments](Shape-Adjustments). When a shape is executed it has some information associated with it, called its state: its geometry, its color, its z-position, and its lifetime (used in animation). This information passes to the shape replacements, but it is modified by the shape adjustment. Let's break down
 
 ```cfdg
 blah2 [flip 90 alpha -0.25 x 5 b 0.5]
@@ -49,17 +49,17 @@ The geometry is stored as an affine transform matrix and all geometric adjustmen
 
 # StartShape
 
-The [startshape](StartshapeDirective)) directive tells Context Free the root shape for the design. If the shape takes parameters then they must be specified in the [startshape](StartshapeDirective)) directive. The shape is initialized with the default shape state: opaque black (h/s/b/a = 0/0/0/1) and identity transforms for geometry, z, and lifetime. You have the option of putting a [shape adjustment](ShapeAdjustments) after the shape name in the [startshape](StartshapeDirective)) directive. If there is a [shape adjustment](ShapeAdjustments) then the default state is adjusted with it before executing the shape.
+The [startshape](StartshapeDirective)) directive tells Context Free the root shape for the design. If the shape takes parameters then they must be specified in the [startshape](Startshape-Directive)) directive. The shape is initialized with the default shape state: opaque black (h/s/b/a = 0/0/0/1) and identity transforms for geometry, z, and lifetime. You have the option of putting a [shape adjustment](Shape-Adjustments) after the shape name in the [startshape](Startshape-Directive)) directive. If there is a [shape adjustment](Shape-Adjustments) then the default state is adjusted with it before executing the shape.
 
 # Expressions
 
-Anywhere that you can put a number, you can put a numeric [expression](Expressions). The only exception is rule weights, which must be a numeric constant. Inside [shape adjustments](ShapeAdjustments) you can only use a subset of the expressions, called [simple expressions](Expressions#Simple-Expressions).
+Anywhere that you can put a number, you can put a numeric [expression](Expressions). The only exception is rule weights, which must be a numeric constant. Inside [shape adjustments](Shape-Adjustments) you can only use a subset of the expressions, called [simple expressions](Expressions#Simple-Expressions).
 
 Expressions support your standard +-*/ operators, parentheses, functions, comparison operators, boolean operators, and random operators.
 
 ## Variables
 
-[Variables](Variables) can be declared anywhere outside of shapes or inside of shapes. Global variables are computed at the start of the cfdg execution and can be referenced anywhere following their declaration. Variables local to a shape (or path) are computed each time the shape is executed, so they can be random or depend on shape [parameters](Parameters). If you want to have a global variable that is recomputed each time it is referenced then declare a [user function](UserFunctions) with no arguments instead.
+[Variables](Variables) can be declared anywhere outside of shapes or inside of shapes. Global variables are computed at the start of the cfdg execution and can be referenced anywhere following their declaration. Variables local to a shape (or path) are computed each time the shape is executed, so they can be random or depend on shape [parameters](Parameters). If you want to have a global variable that is recomputed each time it is referenced then declare a [user function](User-Functions) with no arguments instead.
 
 ```cfdg
 phi = (1 + sqrt(5)) / 2
@@ -97,7 +97,7 @@ ack(m, n) =
 
 # Paths
 
-[Path declaration](PathDeclarations) create new primitive shapes. The contents of a path declaration are a series of path operations (line segments, arcs, and bezier curves) and drawing commands (stroke or fill a path).
+[Path declaration](Path-Declarations) create new primitive shapes. The contents of a path declaration are a series of path operations (line segments, arcs, and bezier curves) and drawing commands (stroke or fill a path).
 
 ```cfdg
 path box {
@@ -203,7 +203,7 @@ shape flake {
 
 # Shape/Path Parameters
 
-In addition to the state that a parent shape sends to child shape in a [shape replacement](ShapeReplacements) it can also send [parameters](Parameters). These parameters can be numbers, [shape adjustments](ShapeAdjustments), or [shape specifications](ShapeSpecifications).
+In addition to the state that a parent shape sends to child shape in a [shape replacement](Shape-Replacements) it can also send [parameters](Parameters). These parameters can be numbers, [shape adjustments](Shape-Adjustments), or [shape specifications](Shape-Specifications).
 
 ```cfdg
 shape curve(number shrink, number turn)
@@ -213,7 +213,7 @@ shape curve(number shrink, number turn)
 }
 ```
 
-A [shape specification](ShapeSpecifications) for shape curve includes two numeric parameters, that are bound to the variables shrink and turn when curve is executed.
+A [shape specification](Shape-Specifications) for shape curve includes two numeric parameters, that are bound to the variables shrink and turn when curve is executed.
 
 ```cfdg
 shape grass {
@@ -224,7 +224,7 @@ shape grass {
 
 # Importing CFDG Files
 
-A cfdg file can insert the contents of another cfdg file using an [import directive](ImportDirectives). The shapes, paths, variables, and user functions declared in the imported cfdg file are available following the import directive. They can also be inserted in a separate [namespace](Namespaces) if there are naming conflicts between the imported file and the importing file.
+A cfdg file can insert the contents of another cfdg file using an [import directive](Import-Directives). The shapes, paths, variables, and user functions declared in the imported cfdg file are available following the import directive. They can also be inserted in a separate [namespace](Namespaces) if there are naming conflicts between the imported file and the importing file.
 
 ```cfdg
 import@font alfreebet.cfdg
@@ -239,17 +239,17 @@ shape woot {
 
 # Configuring Context Free/cfdg
 
-Context Free's behavior can be changed by setting special [configuration variables](ConfigurationVariables) in the **CF::** namespace. Most of these are fairly obscure except for the four below.
+Context Free's behavior can be changed by setting special [configuration variables](Configuration-Variables) in the **CF::** namespace. Most of these are fairly obscure except for the four below.
 
 ## Background Color
-The default background color is opaque white (hue = 0, sat = 0, b = 1, a = 1). Assigning a [shape adjustment](ShapeAdjustments) to CF::Background will change the background color accordingly.
+The default background color is opaque white (hue = 0, sat = 0, b = 1, a = 1). Assigning a [shape adjustment](Shape-Adjustments) to CF::Background will change the background color accordingly.
 
 ```cfdg
 CF::Background = [hue 163 b -.875 saturation .75]  // murky green
 ```
 
 ## Tiling and Symmetry
-[Tiled rendering](TiledRendering) (and frieze rendering) is disabled by default, but is enabled and configured by assigning a [shape adjustment](ShapeAdjustments) to **CF::Tile**.
+[Tiled rendering](TiledRendering) (and frieze rendering) is disabled by default, but is enabled and configured by assigning a [shape adjustment](Shape-Adjustments) to **CF::Tile**.
 
 ```cfdg
 CF::Tile = [s 70]
@@ -262,7 +262,7 @@ CF::Symmetry = CF::Dihedral, 6   // snowflake symmetry
 ```
 
 ## Size
-By default the drawing canvas is dynamically sized to fit all of the shapes drawn. Dynamic sizing of the canvas is disabled by assigning a [shape adjustment](ShapeAdjustments) to **CF::Size**. The logical size and position of the canvas is set by the adjustment.
+By default the drawing canvas is dynamically sized to fit all of the shapes drawn. Dynamic sizing of the canvas is disabled by assigning a [shape adjustment](Shape-Adjustments) to **CF::Size**. The logical size and position of the canvas is set by the adjustment.
 
 ```cfdg
 CF::Size = [s width height x xpos y ypos] // center on (-xpos, -ypos)
