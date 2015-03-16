@@ -1,4 +1,4 @@
-The replacement shapes for a rule are listed within the curly braces for the of the rule. A shape replacement consists of a shape specification followed by a [shape adjustment](ShapeAdjustments). A shape specification can either be the name of a shape or path along with parameters if that shape/path require it; or it can be the name of a variable or parameter that is bound to a shape specification.
+The replacement shapes for a rule are listed within the curly braces for the of the rule. A shape replacement consists of a shape specification followed by a [shape adjustment](Shape-Adjustments). A shape specification can either be the name of a shape or path along with parameters if that shape/path require it; or it can be the name of a variable or parameter that is bound to a shape specification.
 
 ```cfdg
 shape parentShape {
@@ -10,11 +10,11 @@ shape parentShape {
 }
 ```
 
-What this code snippet means is that the rule for drawing a parentShape is to draw a childShape1, ... childShape5, each with a particular set of adjustments with respect to parentShape. Each childShape is in turn drawn by finding a rule for it and replacing it with still more shapes. Unless the child shape is a path or a [primitive shape](PrimitiveShapes) (SQUARE, CIRCLE, TRIANGLE, or FILL), in which case it is simply drawn on the canvas.
+What this code snippet means is that the rule for drawing a parentShape is to draw a childShape1, ... childShape5, each with a particular set of adjustments with respect to parentShape. Each childShape is in turn drawn by finding a rule for it and replacing it with still more shapes. Unless the child shape is a path or a [primitive shape](Primitive-Shapes) (SQUARE, CIRCLE, TRIANGLE, or FILL), in which case it is simply drawn on the canvas.
 
 As you can see from this code snippet above, there is a parent/child relationship between the shape for the rule and the replacement shapes within the rule. The parent shape has a particular color and geometry. Each child shape inherits its parent's color and geometry modified by the shape adjustments for that child.
 
-Under the Hood: The difference between the parent geometry and the child geometry takes the form of an affine transform that transforms the parent's coordinate space into the child's coordinate space. When the CFDG file is parsed the geometric shape adjustments are converted into an affine transform matrix and stored away.
+> Under the Hood: The difference between the parent geometry and the child geometry takes the form of an affine transform that transforms the parent's coordinate space into the child's coordinate space. When the CFDG file is parsed the geometric shape adjustments are converted into an affine transform matrix and stored away.
  
 ## Shape Specifications
 
