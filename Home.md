@@ -11,7 +11,7 @@ This page describes the current version of Context Free. But you will encounter 
 
 # Shape Rules
 
-A [shape rule](ShapeRule) describes how to draw a shape in terms of other shapes, called [shape replacements](ShapeReplacements). The replacement shapes can be recursive invocations to the same shape, invocations of other shapes that have rules, or [primitive shapes](PrimitiveShapes). When a rule is executed the end result is some number of shapes that require further execution and some number of [primitive shapes](PrimitiveShapes) that are placed in the shape sentence. Here is some example code by Chris Coyne:
+A [shape rule](ShapeRules) describes how to draw a shape in terms of other shapes, called [shape replacements](ShapeReplacements). The replacement shapes can be recursive invocations to the same shape, invocations of other shapes that have rules, or [primitive shapes](PrimitiveShapes). When a rule is executed the end result is some number of shapes that require further execution and some number of [primitive shapes](PrimitiveShapes) that are placed in the shape sentence. Here is some example code by Chris Coyne:
 
 ```cfdg
 // Chris Coyne, copyright 2006
