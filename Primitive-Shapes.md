@@ -26,3 +26,5 @@ shape foo {
     TRIANGLE [b 0.5 x 3]
 }
 ```
+
+![](https://raw.githubusercontent.com/wiki/MtnViewJohn/context-free/images/Shape_demo.png)
