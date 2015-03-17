@@ -53,7 +53,7 @@ The [startshape](StartshapeDirective)) directive tells Context Free the root sha
 
 # Expressions
 
-Anywhere that you can put a number, you can put a numeric [expression](Expressions). The only exception is rule weights, which must be a numeric constant. Inside [shape adjustments](Shape-Adjustments) you can only use a subset of the expressions, called [simple expressions](Expressions#Simple-Expressions).
+Anywhere that you can put a number, you can put a numeric [expression](Expressions). The only exception is rule weights, which must be a numeric constant. Inside [shape adjustments](Shape-Adjustments) you can only use a subset of the expressions, called [simple expressions](Expressions#simple-expressions).
 
 Expressions support your standard +-*/ operators, parentheses, functions, comparison operators, boolean operators, and random operators.
 
