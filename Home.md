@@ -203,7 +203,7 @@ shape flake {
 
 # Shape/Path Parameters
 
-In addition to the state that a parent shape sends to child shape in a [shape replacement](Shape-Replacements) it can also send [parameters](Parameters). These parameters can be numbers, [shape adjustments](Shape-Adjustments), or [shape specifications](Shape-Specifications).
+In addition to the state that a parent shape sends to child shape in a [shape replacement](Shape-Replacements) it can also send [parameters](Parameters). These parameters can be numbers, [shape adjustments](Shape-Adjustments), or [shape specifications](Shape-Replacements#shape-specifications).
 
 ```cfdg
 shape curve(number shrink, number turn)
