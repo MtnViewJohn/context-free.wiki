@@ -213,7 +213,7 @@ shape curve(number shrink, number turn)
 }
 ```
 
-A [shape specification](Shape-Specifications) for shape curve includes two numeric parameters, that are bound to the variables shrink and turn when curve is executed.
+A [shape specification](Shape-Replacements#shape-specifications) for shape curve includes two numeric parameters, that are bound to the variables shrink and turn when curve is executed.
 
 ```cfdg
 shape grass {
