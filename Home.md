@@ -255,7 +255,7 @@ CF::Background = [hue 163 b -.875 saturation .75]  // murky green
 CF::Tile = [s 70]
 ```
 
-Symmetry operations are enabled and configured by assigning a list of symmetry specifications to **CF::Symmetry**.
+[Symmetry operations](Symmetry-Operations) are enabled and configured by assigning a list of symmetry specifications to **CF::Symmetry**.
 
 ```cfdg
 CF::Symmetry = CF::Dihedral, 6   // snowflake symmetry
