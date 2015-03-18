@@ -249,7 +249,7 @@ CF::Background = [hue 163 b -.875 saturation .75]  // murky green
 ```
 
 ## Tiling and Symmetry
-[Tiled rendering](TiledRendering) (and frieze rendering) is disabled by default, but is enabled and configured by assigning a [shape adjustment](Shape-Adjustments) to **CF::Tile**.
+[Tiled rendering](Tiled-Rendering) (and frieze rendering) is disabled by default, but is enabled and configured by assigning a [shape adjustment](Shape-Adjustments) to **CF::Tile**.
 
 ```cfdg
 CF::Tile = [s 70]
