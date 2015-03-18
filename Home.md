@@ -112,7 +112,7 @@ path box {
 
 # Control Structures
 
-Shape rules and paths can have control structures that affect how the shape replacements or path elements are executed. These control structures are loops, if statements, switch statements, transform statements, and clone statements.
+Shape rules and paths can have [control structures](Control-Flow) that affect how the shape replacements or path elements are executed. These control structures are [loops](Control-Flow#loops), [if statements](Control-Flow#if-statements), [switch statements](Control-Flow#switch-statements), [transform statements](Control-Flow#transform-statements), and [clone statements](Control-Flow#clone-statements).
 
 ## Loops
 ```cfdg
