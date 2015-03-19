@@ -38,7 +38,7 @@ As you can see from the example, a parameter declaration is a type followed by a
 Number parameters are floating point numbers. They can be used in any expression within a rule or path.
 
 ## Vector parameters
-Vectors are tuples of floating point numbers. Some functions and shape adjustments can take vectors as arguments. You must specify the size of the vector like so: vector2 is a 2-tuple, vector3 is a 3-tuple, etc. Currently the largest vector size allowed is vector99.
+[Vectors](Vectors) are tuples of floating point numbers. Some functions and shape adjustments can take vectors as arguments. You must specify the size of the vector like so: vector2 is a 2-tuple, vector3 is a 3-tuple, etc. Currently the largest vector size allowed is **vector99**.
 
 ## Natural Parameters
 Natural parameters are numeric parameters that are constrained to be natural numbers (non-negative integers). They can be used in any expression within a rule or path.
@@ -94,7 +94,7 @@ Natural parameters are restricted to be natural numbers (positive integers or ze
 
 * All constants must be natural numbers
 * All variables (local, global, and parameter variables) must be natural
-* The only permitted operators are: addition (+), proper subtraction (--), multiplication (*), exponent(^), comparison (<, >, <=, >=, ==, <>), and boolean (&&, ||, ^^, !).
+* The only permitted operators are: addition (+), proper subtraction (--), multiplication (*), exponent(^), comparison (<, >, <=, &le;, >=, &ge;, ==, <>, &ne;), and boolean (&&, ||, ^^, !).
   * Operands must be natural
   * Division (/), negation(-), and regular subtraction (-) are not allowed
 * Only permitted functions are: abs(), div(), divides(), factorial(), if(), max(), min(), mod(), randint(), select(), and sg()
