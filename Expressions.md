@@ -114,9 +114,9 @@ rand() and randint() return new values each time they are executed. randint() is
 
 #### Special Functions
 
-* select(n, expr0, expr1, expr2, expr3, …) - evaluates n and then evaluates and returns expr0 if n<1, expr1 if 1&le;n<2, expr2 if 2&le;n<3, etc. Must have at least two arguments. The expr0, expr1, expr2, etc. need not be numeric expressions, they can all be shape adjustments or shape specifications. They must all be the same type.
-* if(n, expr_true, expr_false) - evaluates n and then evaluates and returns expr_true if n&ne;0 or expr_false if n=0. This is just [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) for the select() function.
-* let(var1=expr1; var2=expr2; … ; expression) - evaluates each of the argument expressions, expr1, expr2, etc., and binds them to var1, var2, etc. Then it evaluates the last expression in the context of the bound variables and returns this value. NB: the variable bindings are separated by semicolons, not commas. The scope of each variable is the variable bindings that follow it as well as the last expression.
+* **select**(_n, expr0, expr1, expr2, expr3_, &hellip;) - evaluates _n_ and then evaluates and returns _expr0_ if _n_<1, _expr1_ if 1&le;_n_<2, _expr2_ if 2&le;_n_<3, etc. Must have at least two arguments. The _expr0, expr1, expr2,_ etc. need not be numeric expressions, they can all be vectors, naturals, shape adjustments, or shape specifications. They must all be the same type.
+* **if**(_n, expr_true, expr_false_) - evaluates _n_ and then evaluates and returns _expr_true_ if _n_&ne;0 or _expr_false_ if _n_=0. This is just [syntactic sugar](http://en.wikipedia.org/wiki/Syntactic_sugar) for the **select()** function.
+* **let**(_var1=expr1; var2=expr2; &hellip; ; expression_) - evaluates each of the argument expressions, _expr1_, _expr2_, etc., and binds them to _var1_, _var2_, etc. Then it evaluates the last expression in the context of the bound variables and returns this value. NB: the variable bindings are separated by semicolons, not commas. The scope of each variable is the variable bindings that follow it as well as the last expression.
 
 #### Let() Examples
 ```cfdg
