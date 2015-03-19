@@ -32,7 +32,7 @@ The following diagram demonstrates 1 and 2 argument **transform** adjustments (t
 
 ## Color Adjustments
 
-The color of a shape is represented by a point in the HSBA color space (HSB color plus alpha, or opacity). The HSBA coordinates are [0,360) for hue, [0,1] for saturation, [0,1] for brightness, and [0,1] for alpha (opacity).
+Context Free uses the HSBA color space ([HSB/HSV color](http://en.wikipedia.org/wiki/HSL_and_HSV) plus alpha, or opacity). The HSBA coordinates are [0,360) for hue, [0,1] for saturation, [0,1] for brightness, and [0,1] for alpha (opacity).
 
 |Adjustment&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Meaning|
 |----------|-------|
@@ -150,4 +150,3 @@ shape flower {
 These are just two of many possible ways to use ordered shape adjustments.
 
 There is no order dependence on color coordinate changes (hue, brightness, etc.) so color changes are treated the same in both basic and ordered shape adjustment lists.
-
