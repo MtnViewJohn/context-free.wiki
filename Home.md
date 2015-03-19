@@ -75,7 +75,7 @@ count = count - 1
 The second **count** declaration does not modify the first **count** variable. Instead it declares a new **count** variable that renders the first one invisible. If the first **count** variable was global and the second **count** variable was local then the global **count** would be invisible until the local **count** went out of scope. Note that the scope of the second **count** variable begins after the **count - 1** expression, which means that the **count** in the **count - 1** expression refers to the first **count** variable.
 
 ## User Functions
-In addition to the predefined functions you can define your own. They can simply be interesting functions that we forgot:
+In addition to the predefined functions you can [define your own](User-Functions). They can simply be interesting functions that we forgot:
 
 ```cfdg
 erf(n) = if(n > 0, 1, -1) * sqrt(1 - exp(-n * n * (4 / 3.1415926535 + 0.147 * n * n) / (1 + 0.147 * n * n)))
