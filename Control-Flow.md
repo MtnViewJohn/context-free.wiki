@@ -156,6 +156,8 @@ shape snowflake {
 }
 ```
 
+> Under the Hood: In addition to the public state that each shape has (color, geometry, z, time) there is a piece of secret state: a random number generator seed. Each shape has a unique seed and when a rule is executed the replacement shapes all get unique seeds. The clone statement overrides this process and forces each iteration of the clone to have the same seed.
+
 # Simple vs. Compound Bodies
 
 The body of a control structure (loop-main, loop-finally, if, else, switch-case, transform, or clone) can have one of two forms: simple or compound. A simple loop body is a single shape replacement, path operation, path command, or another control structure. A compound loop body has an open curly brace {; any number of replacements, path elements, or control structures; and then a closing curly brace }.
