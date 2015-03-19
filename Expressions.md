@@ -7,7 +7,7 @@ The following components are allowed in an expression:
   * &infin;
   * percentages (e.g., 9.6%)
 * functions
-* vector\[_index_\] : [vector access](Vector-Access)
+* vector\[_index_\] : [vector access](Vectors#vector-access-syntax)
 * (expression) : parentheses
 * ^ : exponentiation
 * - : negation
@@ -18,7 +18,7 @@ The following components are allowed in an expression:
   * _x_ +- _y_ or _x_ &plusmn; _y_ is equivalent to rand(_x-y, x+y_)
 * < > <= &le; >= &ge; == <> &ne; : comparison
 * && || ^^ : boolean and, or, and exclusive-or
-* , : [vector creating](Vector#Creating-Vector), binds several numeric expressions to form a vector
+* , : [vector creating](Vectors#creating-vectors), binds several numeric expressions to form a vector
 
 Standard rules of operator ordering and precedence are supported; i.e., 2 + 3 * 4 is equivalent to 2 + (3 * 4).
 
