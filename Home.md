@@ -7,7 +7,7 @@ A cfdg file typically consists of the [startshape](Startshape-Directive) and som
 In addition to startshape and rules a cfdg file can contain a few other things: paths (user-defined primitive shapes), global variable definitions, user-defined functions, and configuration statements. A cfdg file can also import the contents of another cfdg file. 
 
 ## Version 2 of Context Free
-This page describes the current version of Context Free. But you will encounter cfdg files that look different, but still execute in Context Free. These files are from Context Free 2.2 and earlier and have a different syntax. The [Version 2 Syntax page](Version2Syntax) describes how to understand these older files and provides translation tools.
+This page describes the current version of Context Free. But you will encounter cfdg files that look different, but still execute in Context Free. These files are from Context Free 2.2 and earlier and have a different syntax. The [Version 2 Syntax page](Version-2-Syntax) describes how to understand these older files and provides translation tools.
 
 # Shape Rules
 
