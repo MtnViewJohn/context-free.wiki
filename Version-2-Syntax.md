@@ -2,6 +2,22 @@
 
 There are a few syntax changes between version 2 and modern Context Free:
 
+## Startshape
+In Version 2.2 there are no shape parameters and the startshape can only contain a shape name, no shape adjustments are allowed. If you want the starting shape to have something other than the default state then you must create a setup rule that invokes your initial shape with shape adjustments.
+
+**Version 3**
+```cfdg
+startshape sun[b 1 h 60 sat 1]
+```
+**Version 2**
+```cfdg
+startshape setup
+
+rule setup {
+  sun {b 1 h 60 sat 1}
+}
+```  
+
 ## Rule Syntax
 Context Free uses the shape token to introduce shape names and the rule token if a shape has more than one rule. Version 2 uses the rule token only and the shape's name must be repeated with each rule. Single rule example:
 
