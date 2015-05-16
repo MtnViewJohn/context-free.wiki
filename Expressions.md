@@ -98,19 +98,37 @@ The binary functions convert their operands to 52-bit, unsigned binary numbers b
 
 #### Random functions:
 
-* rand_static() - returns a static random number in the interval [0,1)
-* rand_static(x) - returns a static random number in the interval [0,x) (if x > 0) or [x,0) (if x < 0)
-* rand_static(x, y) - returns a static random number in the interval [x,y) (if y > x) or [y,x) (if x > y)
-* rand() - returns a dynamic random number in the interval [0,1)
-* rand(x) - returns a dynamic random number in the interval [0,x) (if x > 0) or [x,0) (if x < 0)
-* rand(x, y) - returns a dynamic random number in the interval [x,y) (if y > x) or [y,x) (if x > y)
-* randint() - returns a dynamic random integer in the interval [0,2) (i.e., returns 0 or 1)
-* randint(x) - returns a dynamic random integer in the interval [0,x) (if x > 0) or [x,0) (if x < 0)
-* randint(x, y) - returns a dynamic random integer in the interval [x,y) (if y > x) or [y,x) (if x > y)
+|Function|Description|
+|--------|-----------|
+|rand_static()|Static random number in the interval [0,1), uniform distribution|
+|rand_static(x)|Static random number in the interval [0,x) (if x > 0) or [x,0) (if x < 0), uniform distribution|
+|rand_static(x, y)|Static random number in the interval [x,y) (if y > x) or [y,x) (if x > y), uniform distribution|
+|rand()|Random number in the interval [0,1), uniform distribution|
+|rand(x)|Random number in the interval [0,x) (if x > 0) or [x,0) (if x < 0), uniform distribution|
+|rand(x, y)|Random number in the interval [x,y) (if y > x) or [y,x) (if x > y), uniform distribution|
+|rand::normal(mean, stddev)|Generates random numbers according to the Normal (or Gaussian) random number distribution|
+|rand::lognormal(mean, stddev)|Generates random numbers according to the Log-Normal random number distribution|
+|rand::exponential(rate)|Generates random non-negative floating-point values x, distributed according to and exponential probability density function|
+|rand::gamma(alpha_shape, beta_scale)|Generates random numbers according to the gamma random number distribution|
+|rand::weibull(alpha_shape, beta_scale)|Generates random numbers according to the weibull random number distribution|
+|rand::extremeV(location, scale)|Generates random numbers according to the extreme value random number distribution|
+|rand::chisquared(degree_freedom)|Generates random numbers according to the chi squared random number distribution|
+|rand::cauchy(location, scale)|Generates random numbers according to the Cauchy random number distribution|
+|rand::fisherF(m_degree_freedom, n_degree_freedom)|Generates random numbers according to Fisher's F-distribution|
+|rand::studentT(degree_freedom)|Generates random numbers according to Student's T-distribution|
+|randint()|Random integer in the interval [0,2) (i.e., returns 0 or 1), uniform distribution|
+|randint(x)|Random integer in the interval [0,x) (if x > 0) or [x,0) (if x < 0), uniform distribution|
+|randint(x, y)|Random integer in the interval [x,y) (if y > x) or [y,x) (if x > y), uniform distribution|
+|randint::bernoulli(probability)|Generates random boolean value with a specified probability of being true|
+|randint::binomial(trials, probability)|Generates random non-negative integer values i, distributed according to a binomial distribution|
+|randint::negbinomial(trial_failures, probability)|Generates random non-negative integer values i, distributed according to a negative binomial distribution|
+|randint::geometric(probability)|Generates random non-negative integer values i, that represents the number of yes/no trials which are necessary to obtain a single success|
+|randint::poisson(mean)|Generates random non-negative integer values i, distributed according to a Poisson distribution|
+|randint::discrete(weight_0, weight_1, &hellip; , weight_n)|Generates random integer in the range [0,n], where each value _i_ appears with a probability according to _weight_i_|
 
-The rand_static() functions are converted into a random number when the cfdg file is compiled. So the value is constant for the entire run, but it is different for each variation. A rand_static() function inside of a loop has the same value for each iteration of the loop. This is not as useful as the full dynamic random function that everyone fervently desires. But it is the best that can be done with the Context Free 2.x execution model and it is moderately useful.
+The rand_static() functions are converted into a random number when the cfdg file is compiled. So the value is constant for the entire run, but it is different for each variation and for each instance of rand_static() in the cfdg file. A rand_static() function inside of a loop has the same value for each iteration of the loop. This is not as useful as the full dynamic random function that everyone fervently desires. But it is the best that can be done with the Context Free 2.x execution model and it is moderately useful.
 
-rand() and randint() return new values each time they are executed. randint() is equivalent to floor(rand()) and is provided as a convenience.
+rand() and randint() (and the distribution functions) return new values each time they are executed. randint() is equivalent to randint::bernoulli(0.5) and is provided as a convenience.
 
 #### Special Functions
 
