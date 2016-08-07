@@ -38,7 +38,7 @@ The image generation process goes something like this:
 1. Continue from step 2 until the to do list is empty, or everything on it is too small to be seen.
 
 ## Uh, okay, I'm not sure I got that...
-For more answers, help, and discussions, visit the [forums](http://www.contextfreeart.org/phpbb/index.php).
+For more answers, help, and discussions, visit the [forums](http://www.contextfreeart.org/phpbb/index.php). If that fails then email us at [contextfree@glyphic.com](mailto:contextfree@glyphic.com).
 
 # Development
 ## What is it written in?
@@ -63,4 +63,19 @@ The process is considered context free because each expansion of a symbol via so
 In Context Free, the only three terminals are the shapes TRIANGLE, CIRCLE, and SQUARE (actually, you can create custom terminals now). Given a starting shape, the program keeps expanding shapes that have rules until all that is left are terminal shapes, which are then drawn. In essence, the rendered images are legal sentences in the language described by the rules file!
 
 For more about the mathematics of grammars, see [Context-free grammar](http://www.wikipedia.org/wiki/Context_free_grammar) in Wikipedia.
+
+# Acknowledgments
+## Who
+[Chris Coyne](http://chriscoyne.com/) designed the [CFDG](http://chriscoyne.com/cfdg/) grammar and wrote the original command-line version.
+
+[Mark Lentczner](http://www.ozonehouse.com/mark/) saw Chris' site and decided he had to have an interactive version. He is responsible for the Macintosh version.
+
+[John Horigan](http://www.ozonehouse.com/john/) got sucked into this project and it immediately ate all of his spare time. He wrote the Windows version. Mark and John jointly maintain the common code base and the Posix/Unix version.
+
+## Who Else
+[Electronic Frontier Foundation](http://www.eff.org/) for fighting the good fight
+
+[GNU Project](http://www.gnu.org/) for inspiring us to make free software
+
+[Anti-Grain Geometry](https://sourceforge.net/projects/agg/) by Maxim Shemanarev is the beautiful, high fidelity 2D graphics library used in Context Free
 
