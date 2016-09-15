@@ -97,7 +97,7 @@ Natural parameters are restricted to be natural numbers (positive integers or ze
 * The only permitted operators are: addition (+), proper subtraction (--), multiplication (*), exponent(^), comparison (<, >, <=, &le;, >=, &ge;, ==, <>, &ne;), and boolean (&&, ||, ^^, !).
   * Operands must be natural
   * Division (/), negation(-), and regular subtraction (-) are not allowed
-* Only permitted functions are: abs(), div(), divides(), factorial(), if(), max(), min(), mod(), randint(), select(), and sg()
+* Only permitted functions are: abs(), bitand(), bitor(), bitnot(), bitxor(), bitleft(), bitright(), div(), divides(), factorial(), if(), max(), min(), mod(), randint(), select(), and sg()
   * Arguments must be natural
 
 ```cfdg
