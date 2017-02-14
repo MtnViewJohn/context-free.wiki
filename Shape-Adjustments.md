@@ -40,8 +40,8 @@ Context Free uses the HSBA color space ([HSB/HSV color](http://en.wikipedia.org/
 |saturation _num_<br/>sat _num_|range [-1,1]. If _num_<0 then change the drawing saturation _num%_ toward 0. If _num_>0 then change the drawing saturation _num%_ toward 1.|
 |brightness _num_<br/>b _num_|range [-1,1]. If _num_<0 then change the drawing brightness _num%_ toward 0. If _num_>0 then change the drawing brightness _num%_ toward 1.|
 |alpha _num_<br/>a _num_|range [-1,1]. If _num_<0 then change the drawing alpha _num%_ toward 0. If _num_>0 then change the drawing alpha _num%_ toward 1.|
-|hue _num1 num2 num3_<br/>h _num1 num2 num3_|Equivalent to h _num1_ sat _num2_ b _num3_|
-|hue _num1 num2 num3 num4_<br/>h _num1 num2 num3 num4_|Equivalent to h _num1_ sat _num2_ b _num3_ a _num4_|
+|hue _num1 num2 num3_<br/>h _num1 num2 num3_|Equivalent to hue _num1_ saturation _num2_ brightness _num3_|
+|hue _num1 num2 num3 num4_<br/>h _num1 num2 num3 num4_|Equivalent to hue _num1_ saturation _num2_ brightness _num3_ alpha _num4_|
 
 
 ### Targeting a Color
