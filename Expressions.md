@@ -10,14 +10,14 @@ The following components are allowed in an expression:
 * vector\[_index_\] : [vector access](Vectors#vector-access-syntax)
 * (expression) : parentheses
 * ^ : exponentiation
-* - : negation
-* * / : multiplication and division
-* + - -- : addition, subtraction, and proper subtraction
-* .. &hellip; +- &plusmn; : random number operators
+* \- : negation
+* \*&emsp;/ : multiplication and division
+* \+&emsp;-&emsp;-- : addition, subtraction, and proper subtraction
+* ..&emsp;&hellip;&emsp;+-&emsp;&plusmn; : random number operators
   * _x_ .. _y_ or _x_ &hellip; _y_ is equivalent to rand(_x, y_)
   * _x_ +- _y_ or _x_ &plusmn; _y_ is equivalent to rand(_x-y, x+y_)
-* < > <= &le; >= &ge; == <> &ne; : comparison
-* && || ^^ : boolean and, or, and exclusive-or
+* <&emsp;>&emsp;<=&emsp;&le;&emsp;>=&emsp;&ge;&emsp;==&emsp;<>&emsp;&ne; : comparison
+* &&&emsp;||&emsp;^^ : boolean and, or, and exclusive-or
 * , : [vector creating](Vectors#creating-vectors), binds several numeric expressions to form a vector
 
 Standard rules of operator ordering and precedence are supported; i.e., 2 + 3 * 4 is equivalent to 2 + (3 * 4).
@@ -190,4 +190,4 @@ Inside shape adjustments there are limitations placed on the types of expression
 * _simple expression_ … _simple expression_ or _simple expression_ .. _simple expression_
 * _simple expression_ ± _simple expression_ or _simple expression_ +- _simple expression_
 
-You can get around this restriction by wrapping an _ordinary expression_ in parentheses.
+You can insert an _ordinary expression_ into a _simple expression_ context by wrapping it with parentheses.
