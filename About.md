@@ -31,7 +31,7 @@ Context Free lets you write a set of rules about how to generate an image, and t
 
 The image generation process goes something like this:
 
-1. Start with a just the startshape on the to do list.
+1. Start with just the startshape on the to do list.
 1. Now, pick something from the to do list. If the shape is a circle, square, or triangle, then draw it.
 1. Otherwise, find the rule for that shape. If a shape has more than one rule, then pick one randomly.
 1. Put each shape listed in the rule back on to the to do list. The rule may state that each of these new shapes should be rotated, scaled, relocated and/or brighter than the original shape.
