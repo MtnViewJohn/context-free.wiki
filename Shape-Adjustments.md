@@ -94,7 +94,7 @@ When rendering an animation the timeline for the animation is divided into frame
 |timescale _num_|multiply current time scale by _num_|
 
 # Basic Shape Adjustments vs. Ordered Shape Adjustments
-### or what is the difference between \[ &hellip; \] and \[\[ &hellip; \]\]
+### or what is the difference between `[ … ]` and `[[ … ]]`
 
 The simplified manner for handling geometric shape adjustments is to take each adjustment and apply it to create the final shape geometry in a fixed and easy to understand order. In this example:
 
