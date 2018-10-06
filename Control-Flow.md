@@ -82,20 +82,24 @@ path flower(number petals, number filled)
 
 # Switch Statements
 
-A switch statement allows one of several blocks of code to be executed based on the evaluation of of a selector expression. The switch statement contains one or more case elements. Each _case element_ contains a constant case integer and a _case body_, which is a simple or compound statement. The case integer is derived from a constant case expression, which is evaluated and rounded to the next lowest integer. There may also be an _else element_ which also has a case body, but no expression. When a switch statement is executed the selector expression is evaluated and rounded to the next lowest integer. If there is a _case element_ with a case integer matching this integer then the corresponding _case body_ is executed. If there is no matching _case element_ then the _else body_ is executed, if there is one.
+A switch statement allows one of several blocks of code to be executed based on the evaluation of of a _selector expression_. The switch statement contains one or more case elements. Each _case element_ contains one or more constant _case integers_ and a _case body_, which is a simple or compound statement. The _case integers_ can be expressions or numbers, but they must be constant. As a convenience, the random range operator has a special meaning in _case integer_ expressions: it evaluates to a range of _case integers_ instead of evaluating to a random number.
+
+There may also be an _else element_ which also has a _case body_, but no expression. When a switch statement is executed the _selector expression_ is evaluated and rounded to the next lowest integer. If there is a _case element_ with a _case integer_ matching this integer then the corresponding _case body_ is executed. If there is no matching _case element_ then the _else body_ is executed, if there is one.
 
 ```cfdg
-shape randShape {
-  switch (rand(3)) {
-    case 0:
-      SQUARE []
-    case 1:
-      TRIANGLE []
-    case 2: {
-      CIRCLE []
+shape switchtest
+{
+  loop j=9 [x 2] {
+    switch (j) {
+      case 0,1,2:         // Multiple indices per case
+        SQUARE []         // Simple case body
+      case abs(-3),4…5:   // Constant expression, case range (Unicode form)
+        TRIANGLE []
+      case 6..8: {        // Case range ASCII form, compound case body
+        CIRCLE []
+        CIRCLE [s 0.5 b 1]
+      }
     }
-    else:
-      FILL []
   }
 }
 ```
