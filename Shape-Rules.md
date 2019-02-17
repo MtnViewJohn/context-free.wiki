@@ -1,4 +1,4 @@
-Shape rules describe how to draw a given shape. A shape is composed of some number of [primitive shapes](Primitive-Shapes) (squares, circles, triangles, and fills) and non-primitive shapes. There must be at least one rule for each shape referenced or Context Free/CFDG will give you an error. A shape rule gives the name of a shape, lists is parameters if there are any, and introduces the rules for drawing the shape. Each rule contains [shape replacements](Shape-Replacements), [variable declarations](Variables), and [control flow elements](Control-Flow).
+Shape rules describe how to draw a given shape. A shape is composed of some number of [primitive shapes](Primitive-Shapes) (squares, circles, triangles, and fills) and non-primitive shapes. There must be at least one rule for each shape referenced or Context Free/CFDG will give you an error. A shape rule gives the name of a shape, lists its parameters if there are any, and introduces the rules for drawing the shape. Each rule contains [shape replacements](Shape-Replacements), [variable declarations](Variables), and [control flow elements](Control-Flow).
 
 ```cfdg
 shape LeftOrRightFlower 
