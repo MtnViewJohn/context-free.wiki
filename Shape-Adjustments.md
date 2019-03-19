@@ -6,6 +6,12 @@ There are three categories of shape adjustments: geometric, color, and temporal.
 
 The geometry of shapes is defined by a two dimensional affine transform which is represented internally as a matrix. z is represented by a separate one dimensional affine transform.
 
+By default, adjustments are applied in the following order, regardless of the order they were written in: translate, rotate, scale, skew, flip. For adjustments ordered as written, see [Ordered Shape Adjustments.](#basic-shape-adjustments-vs.-ordered-shape-adjustments)
+
+If an adjustment is specified more than once, only the last instance is used. 
+
+The `transform` adjustment can be used to specify various combinations of the other adjustments in a single term. It is not yet documented whether or how this interacts with the just-described ordering and repetition principles.
+
 |Adjustment&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;|Meaning|
 |----------|-------|
 |x _x1_	|translation along the x-axis by _x1_|
@@ -13,22 +19,22 @@ The geometry of shapes is defined by a two dimensional affine transform which is
 |x _x1 y1 z1_|translation along the x-axis by _x1_, y-axis by _y1_, and z-axis by _z1_ &dagger;|
 |y _y1_|translation along the y-axis by _y1_|
 |z _z1_|translation along the z-axis by _z1_ &dagger;|
+|rotate _num_<br/>r _num_|rotate in the x/y plane _num_ degrees|
 |size _num_<br/>s _num_|scale in x and y by _num_|
 |size _x1 y1_<br/>s _x1 y1_|scale in x by _x1_ and in y by _y1_|
 |size _x1 y1 z1_<br/>s _x1 y1 z1_|scale in x by _x1_, in y by _y1_, and in z by _z1_ &dagger;|
-|rotate _num_<br/>r _num_|rotate in the x/y plane _num_ degrees|
-|flip _num_<br/>f _num_|reflect in x/y plane across a line through the origin at _num_ degrees|
 |skew _num1 num2_|shear transform in x/y plane _num1_ degrees from the y axis and _num2_ degrees from the x axis|
+|flip _num_<br/>f _num_|reflect in x/y plane across a line through the origin at _num_ degrees|
 |transform _x1_<br/>trans _x1_|translate along x-axis by _x1_|
 |transform _x1 y1_<br/>trans _x1 y1_|translate along x-axis by _x1_ and y-axis by _y1_|
 |transform _x1 y1 x2 y2_<br/>trans _x1 y1 x2 y2_|transform from unit square at origin to a square with one corner at _(x1,y1)_ and the adjacent corner at _(x2,y2)_|
 |transform _x1 y1 x2 y2 x3 y3_<br/>trans _x1 y1 x2 y2 x3 y3_|transform from unit square at origin to a parallelogram with one corner at _(x1,y1)_, the adjacent corner at _(x2,y2)_, and the opposite corner at _(x3,y3)_|
 
-&dagger; The z-axis position determines which shape is on top when they overlap. The z-axis position and scale are not stored in the affine transform matrix and do not affect the shape of objects.
-
 The following diagram demonstrates 1 and 2 argument **transform** adjustments (translation, but no rotation, scaling, or skew), 4 argument **transform** adjustments (translation, rotation, and scaling, but no skew), and 6 argument **transform** adjustments (translation, rotation, scaling, and skew). 
 
 ![Transform Adjustments](https://raw.githubusercontent.com/wiki/MtnViewJohn/context-free/images/transform_Adjust.png)
+
+&dagger; The z-axis position determines which shape is on top when they overlap. The z-axis position and scale are not stored in the affine transform matrix and do not affect the shape of objects.
 
 ## Color Adjustments
 
