@@ -6,7 +6,7 @@ There are three categories of shape adjustments: geometric, color, and temporal.
 
 The geometry of shapes is defined by a two dimensional affine transform which is represented internally as a matrix. z is represented by a separate one dimensional affine transform.
 
-By default, adjustments are applied in the following order, regardless of the order they were written in: translate, rotate, scale, skew, flip. For adjustments ordered as written, see [Ordered Shape Adjustments.](#basic-shape-adjustments-vs.-ordered-shape-adjustments)
+By default, adjustments are applied in the following order, regardless of the order they were written in: translate, rotate, scale, skew, flip. For adjustments ordered as written, see [Ordered Shape Adjustments.](#basic-shape-adjustments-vs-ordered-shape-adjustments)
 
 If an adjustment is specified more than once, only the last instance is used. 
 
