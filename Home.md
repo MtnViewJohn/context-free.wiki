@@ -40,10 +40,10 @@ Shape **blah** is defined in terms of four **blah2** shapes. Shape **blah2** is 
 In the above example there was some text inside square brackets following each [shape replacement](Shape-Replacements). These are called [shape adjustments](Shape-Adjustments). When a shape is executed it has some information associated with it, called its state: its geometry, its color, its z-position, and its lifetime (used in animation). This information passes to the shape replacements, but it is modified by the shape adjustment. Let's break down
 
 ```cfdg
-blah2 [flip 90 alpha -0.25 x 5 b 0.5]
+blah2 [x 5 flip 90 alpha -0.25 b 0.5]
 ```
 
-`flip 90` changes the geometry by reflecting the **blah2** shape across the y-axis (90°). `alpha -0.25` changes the color to 25% more transparent. `x 5` adjusts the geometry by shifting right 5 units. And `b 0.5` adjusts the color to 50% brighter. The reflection and shift are performed relative to the geometry of the parent shape, not in any absolute reference frame. The alpha and brightness changes are performed relative to the alpha and brightness of the parent shape.
+`x 5` adjusts the geometry by shifting right 5 units. `flip 90` changes the geometry by reflecting the **blah2** shape across the y-axis (90°). `alpha -0.25` changes the color to 25% more transparent. And `b 0.5` adjusts the color to 50% brighter. The reflection and shift are performed relative to the geometry of the parent shape, not in any absolute reference frame. The alpha and brightness changes are performed relative to the alpha and brightness of the parent shape.
 
 The geometry is stored as an affine transform matrix and all geometric adjustments are affine transformations. Color is stored as hue, saturation, brightness, and alpha. Color adjustments change one of these four components. Z state is stored as z position and z scale. Lifetime is stored as birth and death time and time scale.
 
