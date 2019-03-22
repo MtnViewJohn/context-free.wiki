@@ -93,7 +93,7 @@ The binary functions convert their operands to 52-bit, unsigned binary numbers b
 
 #### Animation frame time functions:
 
-* frame() - current animation frame number or **CF::Frame** if not animating, the return value is 0 for the first frame through 1 for the last frame.
+* frame() - When animating, this function returns a number between 0 and 1 that represents the current frame number. For the first frame it returns 0, for the last frame it returns 1. For animation frames in between, it returns a linear interpolation from 0 to 1. When not animating, this function returns the value assigned to **CF::Frame**.
 * ftime() - current animation time or **CF::FrameTime** if not animating
 
 #### Random functions:
