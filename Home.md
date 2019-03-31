@@ -2,7 +2,7 @@
 
 Context Free (and the command-line tool cfdg) is a digital art program that takes a description of an image and generates the image (as a bitmap, vector image, or movie). The description is in the form of a context free grammar and is called a cfdg file (aka context free design grammar). The typical use of a context free grammar is to analyze a sentence of symbols to see if they can reduce to some root symbol. Context Free turns this around by starting with a root symbol/shape (called the [startshape](Startshape-Directive)) and using the grammar rules to elaborate this into a sentence of symbols/shapes (squares, circles, triangles, fills, or user-defined).
 
-A cfdg file typically consists of the [startshape](Startshape-Directive) and some number of [shape rules](Shape-Rules). The rules tell Context Free how to draw a shape in terms of other shapes (or primitive shapes. When Context Free draws a shape it remembers some state information for the shape: color, geometry (position, size, rotation, chirality, and skew), and Z order (for overlapping shapes). To draw the shape Context Free evaluates a rule for the shape and replaces the shape with the shapes listed in the rule. The state for these replacement shapes is relative to the state of the parent shape.
+A cfdg file typically consists of the [startshape](Startshape-Directive) and some number of [shape rules](Shape-Rules). The rules tell Context Free how to draw a shape in terms of other shapes (or primitive shapes). When Context Free draws a shape it remembers some state information for the shape: color, geometry (position, size, rotation, chirality, and skew), and Z order (for overlapping shapes). To draw the shape Context Free evaluates a rule for the shape and replaces the shape with the shapes listed in the rule. The state for these replacement shapes is relative to the state of the parent shape.
 
 In addition to startshape and rules a cfdg file can contain a few other things: paths (user-defined primitive shapes), global variable definitions, user-defined functions, and configuration statements. A cfdg file can also import the contents of another cfdg file. 
 
@@ -49,7 +49,7 @@ The geometry is stored as an affine transform matrix and all geometric adjustmen
 
 # StartShape
 
-The [startshape](StartshapeDirective)) directive tells Context Free the root shape for the design. If the shape takes parameters then they must be specified in the [startshape](Startshape-Directive)) directive. The shape is initialized with the default shape state: opaque black (h/s/b/a = 0/0/0/1) and identity transforms for geometry, z, and lifetime. You have the option of putting a [shape adjustment](Shape-Adjustments) after the shape name in the [startshape](Startshape-Directive)) directive. If there is a [shape adjustment](Shape-Adjustments) then the default state is adjusted with it before executing the shape.
+The [startshape](StartshapeDirective) directive tells Context Free the root shape for the design. If the shape takes parameters then they must be specified in the [startshape](Startshape-Directive) directive. The shape is initialized with the default shape state: opaque black (h/s/b/a = 0/0/0/1) and identity transforms for geometry, z, and lifetime. You have the option of putting a [shape adjustment](Shape-Adjustments) after the shape name in the [startshape](Startshape-Directive) directive. If there is a [shape adjustment](Shape-Adjustments) then the default state is adjusted with it before executing the shape.
 
 # Expressions
 
