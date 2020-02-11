@@ -145,7 +145,7 @@ shape test {
   // let() returns a shape adjustment, which is inserted into another shape adjustment
   CIRCLE[trans let(n=5…6;m=7…8;[s n m x (2.5 + 0.5 * n)]) a -0.5 sat 1 b 1]
  
-  // Use lat to specify a shape and then draw with it
+  // Use let to specify a shape and then draw with it
   draw = let(n = randint(3); select(n, CIRCLE, SQUARE, TRIANGLE))
   draw[s 5 7 a -0.5 sat 1 b 1 x -5 h 180]
  
