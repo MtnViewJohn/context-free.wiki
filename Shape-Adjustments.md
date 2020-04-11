@@ -48,6 +48,7 @@ Context Free uses the HSBA color space ([HSB/HSV color](http://en.wikipedia.org/
 |alpha _num_<br/>a _num_|range [-1,1]. If _num_<0 then change the drawing alpha _num%_ toward 0. If _num_>0 then change the drawing alpha _num%_ toward 1.|
 |hue _num1 num2 num3_<br/>h _num1 num2 num3_|Equivalent to hue _num1_ saturation _num2_ brightness _num3_|
 |hue _num1 num2 num3 num4_<br/>h _num1 num2 num3 num4_|Equivalent to hue _num1_ saturation _num2_ brightness _num3_ alpha _num4_|
+|blend _blend_mode_|Sets the color blending mode.|
 
 
 ### Targeting a Color
@@ -89,6 +90,33 @@ Remember that the initial hue is always 0, i.e red. Some common hues follow:
 |300||Magenta||
 |330|||Reddish Purple<br/>("Magenta-Red")|||
 |360 (=0)|Red|||
+
+### Color Blending
+
+By default, Context Free draws each shape using the standard _Source-Over_ color compositing mode. Newly drawn pixels overwrite pixels that were drawn before, modulo alpha opacity and anti-aliasing coverage. The `blend` color adjustment changes how new pixels combine with previously drawn pixels.
+
+|Blend Mode|Name|Description|Example|
+|:---------|:---|:----------|:-----:|
+|CF::ColorBurn|Color Burn|“Under-exposes” the backdrop according to the darkness of the top pixel (like a photograph that didn’t get enough light). The blended color is the result of scaling down the color from the backdrop, in each channel (R, G, and B), such that it will never be greater than that channel’s value from the top pixel. (It’s called burn, even though it makes things darker, because in film photography, you create this effect by focusing extra light on the final print.)||
+|CF::ColorDodge|Color Dodge|“Over-exposes” the backdrop according to the lightness of the top pixel (like a photograph that had too much light for the film). The color from the backdrop is scaled up in each channel (R, G, and B) such that it will never be less than that channel’s value from the top pixel.||
+|CF::Darken|Darken| Constructs a new color that uses the minimum value for each channel (R, G, and B) from the top pixel and the backdrop.||
+|CF::Difference|Difference|Constructs a new color where the value for each channel (R, G, and B) is the absolute difference between the values for that channel in top pixel versus the backdrop.||
+|CF::Exclusion|Exclusion| Creates an effect similar to difference but not as extreme. For each channel (R, G, and B), the new value is the sum of the values from the two layers minus twice their product (after converting percentages to values from 0 to 1).||
+|CF::HardLight|Hard Light| Creates the effect of shining a bright light in the pattern of the top pixel onto the backdrop, where this is the only light shining on the backdrop (if the top pixel is opaque) and the backdrop reflects bright light. For each channel (R, G, and B) in the top pixel, it is equivalent to either multiply or screen, depending on whether that channel is less than or greater than 50%.||
+|CF::Lighten|Lighten|Constructs a new color that uses the maximum value for each channel (R, G, and B) from the top pixel and the backdrop.||
+|CF::Multiply|Multiply|Creates the effect of light passing through two colored slides stacked together. For each channel (R, G, and B), the blended color is the values from the two layers multiplied together, after converting percentages to values from 0 to 1. The final blended value (the difference from black) is always equal or less than the starting values.||
+|CF::Normal|Normal| Uses the color of the top pixel as the blended color (which is then scaled according to the top-pixel’s transparency). ||
+|CF::Overlay|Overlay|Creates an effect equivalent to hard-light, but with the layers swapped. This means multiply if the bottom layer is dark (for each channel independently) and screen if it is bright.||
+|CF::Screen|Screen|Creates the effect of shining two different image projections onto the same screen. For each channel (R, G, and B), the difference between the layer values and 100% are multiplied together. The final values are always the same or increased from the originals (the difference from white is the same or reduced).||
+|CF::SoftLight|Soft Light|Creates the effect of shining light in the pattern of the top layer on to an already reasonably-well lit version of the backdrop. The colors of the bottom layer are shifted towards the colors from the top layer, with the exact formulas changing according to the brightness of both layers.||
+
+The CSS color blending modes **color**, **hue**, **luminosity**, and **saturation** are not provided because the AGG graphics library does not implement them. Three Porter-Duff compositing modes are provided as well. The single-layer drawing model of Context Free limits the utility of compositing modes; which is why the remaining Porter-Duff compositing modes are not implemented.
+
+|Blend Mode|Name|Description|Example|
+|:---------|:---|:----------|:-----:|
+|CF::Clear|Clear|Erases the backdrop to transparent regardless of the color of alpha value of the top pixel. Pixels with partial coverage result in partial erasure of the backdrop.||
+|CF::Plus|Plus|The color channels of the top pixel and the backdrop are linearly added.||
+|CF::Xor|XOR|The non-overlapping portions of the top pixels and backdrop are combined. Areas of equal alpha will be transparent.||
 
 ## Time Adjustment
 
