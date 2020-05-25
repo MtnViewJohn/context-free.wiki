@@ -138,4 +138,14 @@ path stars {
         path star[y ((sqrt(5)+1)/2)]
     STROKE[]
 }
-``` 
+```
+
+Note that SQUARE, CIRCLE, and TRIANGLE are built-in paths and can be included as subpaths.
+
+```cfdg
+path ring {
+    path CIRCLE[]
+    STROKE[]
+}
+```
+
